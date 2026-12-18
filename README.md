@@ -30,20 +30,14 @@ tocando dentro do próprio app, numa roda que gira com o dedo.
 
 <br>
 
-<div align="center">
-  <img src="docs/imagens/biblioteca-computador.jpg" alt="A Biblioteca no computador: a roda de vídeos com o formato da frente em destaque" width="100%">
-</div>
-
-<br>
-
 <table>
   <tr>
-    <td width="34%" align="center"><img src="docs/imagens/biblioteca-celular.jpg" alt="A Biblioteca no celular" width="100%"></td>
-    <td width="66%" align="center"><img src="docs/imagens/entrar.jpg" alt="A tela de entrar com o logo vertical" width="100%"></td>
+    <td width="76%" align="center"><img src="docs/imagens/biblioteca-computador.jpg" alt="A Biblioteca no computador: a roda de vídeos com o formato da frente em destaque" width="100%"></td>
+    <td width="24%" align="center"><img src="docs/imagens/biblioteca-celular.jpg" alt="A Biblioteca no celular" width="100%"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>No celular</b>, a roda gira com o dedo</sub></td>
-    <td align="center"><sub><b>Entrar</b>, com a identidade da marca</sub></td>
+    <td align="center"><sub><b>No computador</b></sub></td>
+    <td align="center"><sub><b>No celular</b></sub></td>
   </tr>
 </table>
 
