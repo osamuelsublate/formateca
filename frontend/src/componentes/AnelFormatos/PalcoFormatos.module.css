@@ -1,0 +1,31 @@
+.carregando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  min-height: var(--altura-minima-anel);
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+}
+
+.girando {
+  width: var(--tamanho-icone);
+  height: var(--tamanho-icone);
+  border-radius: 50%;
+  border: var(--borda-grossa) solid var(--cor-texto-secundario);
+  border-right-color: transparent;
+  animation: girar 0.8s linear infinite;
+}
+
+.erro {
+  max-width: var(--cartao-maximo);
+  margin: var(--espaco-8) auto 0;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,21 @@
+.tela {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-12) var(--margem-celular);
+}
+
+.coluna {
+  width: 100%;
+  max-width: var(--coluna-entrar);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-8);
+}
+
+/* O logo vertical, centrado (identidade visual, revisão 13). */
+.marca {
+  display: flex;
+  justify-content: center;
+}

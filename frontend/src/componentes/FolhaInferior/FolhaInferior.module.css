@@ -1,0 +1,153 @@
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--cor-veu);
+}
+
+.veu[data-state='open'] {
+  animation: aparecer var(--duracao-janela) var(--curva-desacelera);
+}
+
+.veu[data-state='closed'] {
+  animation: desaparecer var(--duracao-janela) ease-in forwards;
+}
+
+.folha {
+  position: fixed;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-superficie-elevada);
+  -webkit-backdrop-filter: blur(var(--desfoque-vidro));
+  backdrop-filter: blur(var(--desfoque-vidro));
+  color: var(--cor-texto);
+  box-shadow: var(--sombra-camada);
+  outline: none;
+}
+
+/* Celular: sobe de baixo, cantos de cima de 24px. */
+.deBaixo {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 90dvh;
+  border-radius: var(--canto-folha) var(--canto-folha) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform var(--duracao-janela) var(--curva-desacelera);
+}
+
+.deBaixo[data-state='open'] {
+  animation: subir var(--duracao-janela) var(--curva-desacelera);
+}
+
+.deBaixo[data-state='closed'] {
+  animation: descer var(--duracao-janela) ease-in forwards;
+}
+
+.arrastando {
+  transition: none;
+}
+
+/* Computador: janela no centro. */
+.janela {
+  top: 50%;
+  left: 50%;
+  width: min(var(--janela-confirmacao), calc(100vw - 2 * var(--margem-computador)));
+  max-height: 85dvh;
+  transform: translate(-50%, -50%);
+  border-radius: var(--canto-janela);
+}
+
+.janelaCadastro {
+  width: min(var(--janela-cadastro), calc(100vw - 2 * var(--margem-computador)));
+}
+
+.janela[data-state='open'] {
+  animation: crescer var(--duracao-janela) var(--curva-desacelera);
+}
+
+.janela[data-state='closed'] {
+  animation: desaparecer var(--duracao-janela) ease-in forwards;
+}
+
+.topo {
+  flex: none;
+  padding: var(--espaco-2) var(--espaco-2) 0 var(--espaco-6);
+  touch-action: none;
+}
+
+.alca {
+  display: block;
+  width: var(--alca-largura);
+  height: var(--alca-altura);
+  margin: 0 auto var(--espaco-2);
+  border-radius: var(--canto-pilula);
+  background: var(--cor-borda-campo);
+}
+
+.linhaTitulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+}
+
+.titulo {
+  font-size: var(--texto-titulo-bloco);
+  line-height: var(--linha-titulo-bloco);
+  font-weight: var(--peso-negrito);
+  letter-spacing: var(--apertado-bloco);
+}
+
+.fechar {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+}
+
+.corpo {
+  overflow-y: auto;
+  padding: var(--espaco-2) var(--espaco-6) var(--espaco-6);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes desaparecer {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes descer {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes crescer {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+}

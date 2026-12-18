@@ -1,0 +1,14 @@
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vao-icone-texto);
+  height: var(--altura-selo);
+  padding: 0 var(--espaco-2);
+  border-radius: var(--canto-pilula);
+  background: var(--cor-fundo-selo);
+  color: var(--cor-texto);
+  font-size: var(--texto-secundario);
+  line-height: var(--linha-secundario);
+  font-weight: var(--peso-seminegrito);
+  white-space: nowrap;
+}

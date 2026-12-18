@@ -1,0 +1,106 @@
+.botaoConta {
+  flex: none;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+}
+
+.dados {
+  min-width: 0;
+}
+
+.nome {
+  font-weight: var(--peso-seminegrito);
+  overflow-wrap: anywhere;
+}
+
+.email {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-secundario);
+  line-height: var(--linha-secundario);
+  overflow-wrap: anywhere;
+}
+
+.itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--altura-item-menu);
+  padding: 0 var(--espaco-2);
+  margin-inline: calc(-1 * var(--espaco-2));
+  width: calc(100% + 2 * var(--espaco-2));
+  border: 0;
+  border-radius: var(--canto-campo);
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: var(--texto-corpo);
+  line-height: var(--linha-corpo);
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:active {
+  background: var(--cor-fundo-selo);
+}
+
+.seta {
+  margin-left: auto;
+  color: var(--cor-texto-secundario);
+}
+
+/* Computador: menu suspenso das iniciais, na barra de cima (vidro escuro, como os outros menus). */
+.menu {
+  z-index: 30;
+  width: var(--largura-menu-conta);
+  padding: var(--espaco-1);
+  border-radius: var(--canto-menu);
+  background: var(--cor-superficie-elevada);
+  -webkit-backdrop-filter: blur(var(--desfoque-vidro));
+  backdrop-filter: blur(var(--desfoque-vidro));
+  box-shadow: var(--sombra-camada);
+  color: var(--cor-texto);
+}
+
+.pessoaMenu {
+  padding: var(--espaco-2) var(--espaco-3);
+}
+
+.separador {
+  height: var(--borda-fina);
+  margin: var(--espaco-1) 0;
+  background: var(--cor-borda-decorativa);
+}
+
+.itemMenu {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--altura-item-menu);
+  padding: 0 var(--espaco-3);
+  border-radius: var(--canto-campo);
+  font-size: var(--texto-corpo);
+  line-height: var(--linha-corpo);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.itemMenu[data-highlighted] {
+  background: var(--cor-fundo-selo);
+}

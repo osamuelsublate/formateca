@@ -1,0 +1,104 @@
+/* O player fica colado às bordas do cartão; a altura vem do Instagram (MEASURE) ou é 4:5 enquanto não chega. */
+.player {
+  position: relative;
+  width: 100%;
+  background: var(--cor-fundo-video);
+  overflow: hidden;
+}
+
+.semAltura {
+  aspect-ratio: 4 / 5;
+}
+
+.quadro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity var(--duracao-janela) ease-out;
+}
+
+.visivel {
+  opacity: 1;
+}
+
+.estado {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-6);
+  text-align: center;
+  background: var(--cor-fundo-video);
+}
+
+.girando {
+  width: var(--tamanho-icone);
+  height: var(--tamanho-icone);
+  border-radius: 50%;
+  border: var(--borda-grossa) solid var(--cor-texto-secundario);
+  border-right-color: transparent;
+  animation: girar 0.8s linear infinite;
+}
+
+.textoCarregando {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-secundario);
+  line-height: var(--linha-secundario);
+}
+
+.iconeErro {
+  color: var(--cor-alerta);
+}
+
+.textoErro {
+  max-width: 32ch;
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+}
+
+/* Empilhados no celular; lado a lado quando cabe. */
+.botoesErro {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--espaco-2);
+  width: 100%;
+  max-width: var(--largura-botoes-erro);
+}
+
+.abrir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  min-height: var(--altura-controle);
+  padding: 0 var(--espaco-6);
+  border: var(--borda-media) solid var(--cor-contorno);
+  border-radius: var(--canto-pilula);
+  color: var(--cor-texto);
+  font-size: var(--texto-botao);
+  line-height: var(--linha-botao);
+  font-weight: var(--peso-seminegrito);
+  text-decoration: none;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Igual ao botão secundário: ao passar o mouse, enche de branco. */
+@media (hover: hover) {
+  .abrir:hover {
+    background: var(--cor-contorno-passar);
+    border-color: var(--cor-contorno-passar);
+    color: var(--cor-sobre-contorno);
+  }
+}

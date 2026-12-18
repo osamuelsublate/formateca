@@ -1,0 +1,30 @@
+/* Medidor de 1 a 3 barrinhas, de alturas crescentes (metade, três quartos e a altura toda). */
+.medidor {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--medidor-vao);
+  height: var(--medidor-altura);
+}
+
+.barra {
+  width: var(--medidor-barra);
+  border-radius: calc(var(--medidor-vao) / 2);
+  background: currentColor;
+  opacity: 0.3;
+}
+
+.barra[data-barra='1'] {
+  height: calc(var(--medidor-altura) / 2);
+}
+
+.barra[data-barra='2'] {
+  height: calc(var(--medidor-altura) * 3 / 4);
+}
+
+.barra[data-barra='3'] {
+  height: var(--medidor-altura);
+}
+
+.cheia {
+  opacity: 1;
+}

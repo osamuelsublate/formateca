@@ -1,0 +1,80 @@
+/* Fixo ao rolar; a casca define --margem-atual para o fundo ir de ponta a ponta. */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--altura-topo);
+  margin: 0 calc(-1 * var(--margem-atual)) var(--espaco-4);
+  padding: var(--espaco-1) var(--margem-atual);
+  /* Vidro: translúcido com desfoque, como a folha da referência. */
+  background: var(--cor-vidro-fundo);
+  -webkit-backdrop-filter: blur(var(--desfoque-vidro));
+  backdrop-filter: blur(var(--desfoque-vidro));
+}
+
+.voltar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  margin-left: calc(-1 * var(--espaco-3));
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.titulos {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  font-size: var(--texto-titulo-tela);
+  line-height: var(--linha-titulo-tela);
+  font-weight: var(--peso-negrito);
+  letter-spacing: var(--apertado-titulo);
+}
+
+.texto {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-secundario);
+  line-height: var(--linha-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Computador: a barra de cima é que fica fixa; o título da tela vem logo abaixo, sem vidro. */
+@media (min-width: 1024px) {
+  .topo {
+    position: static;
+    padding-top: var(--espaco-8);
+    padding-bottom: var(--espaco-2);
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .titulo {
+    font-size: var(--texto-titulo-tela-computador);
+    line-height: var(--linha-titulo-tela-computador);
+  }
+}
+
+/* Topo enxuto do anel no celular (revisões 8 e 13): o logo horizontal e as iniciais. */
+.enxuto {
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+/* O logo, link para a Biblioteca; área de toque de 44 px. */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  border-radius: var(--canto-campo);
+}

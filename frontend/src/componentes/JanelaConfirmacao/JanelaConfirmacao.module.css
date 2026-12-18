@@ -1,0 +1,77 @@
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--cor-veu);
+}
+
+.veu[data-state='open'] {
+  animation: aparecer var(--duracao-janela) var(--curva-desacelera);
+}
+
+.janela {
+  position: fixed;
+  z-index: 61;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(var(--janela-confirmacao), calc(100vw - 2 * var(--margem-celular)));
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  padding: var(--espaco-6);
+  border-radius: var(--canto-janela);
+  background: var(--cor-superficie-elevada);
+  -webkit-backdrop-filter: blur(var(--desfoque-vidro));
+  backdrop-filter: blur(var(--desfoque-vidro));
+  color: var(--cor-texto);
+  box-shadow: var(--sombra-camada);
+}
+
+.janela[data-state='open'] {
+  animation: crescer var(--duracao-janela) var(--curva-desacelera);
+}
+
+.titulo {
+  font-size: var(--texto-titulo-bloco);
+  line-height: var(--linha-titulo-bloco);
+  font-weight: var(--peso-negrito);
+  letter-spacing: var(--apertado-bloco);
+  overflow-wrap: anywhere;
+}
+
+.texto {
+  color: var(--cor-texto-secundario);
+}
+
+/* Celular: empilhados, perigo em cima. Computador: lado a lado, "Cancelar" à esquerda. */
+.botoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
+}
+
+@media (min-width: 1024px) {
+  .botoes {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+  .perigo,
+  .cancelar {
+    width: auto;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes crescer {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+}

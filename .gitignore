@@ -1,0 +1,23 @@
+# Segredos e dados: nunca vão para o repositório
+.env
+*.env.local
+**/dados/
+*.db
+*.db-shm
+*.db-wal
+
+# Ambientes e dependências
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+
+# Gerados
+frontend/dist/
+*.tsbuildinfo
+
+# Ferramentas locais
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

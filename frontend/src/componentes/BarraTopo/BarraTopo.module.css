@@ -1,0 +1,114 @@
+/* Barra de cima do computador, fixa ao rolar, de vidro escuro (spec/visual.md, revisão 6). */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espaco-6);
+  min-height: var(--altura-barra-topo);
+  padding: 0 var(--margem-computador);
+  background: var(--cor-vidro-fundo);
+  -webkit-backdrop-filter: blur(var(--desfoque-vidro));
+  backdrop-filter: blur(var(--desfoque-vidro));
+  border-bottom: var(--borda-fina) solid var(--cor-borda-decorativa);
+}
+
+/* O logo horizontal (identidade visual, revisão 13), link para a Biblioteca. */
+.marca {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  border-radius: var(--canto-campo);
+}
+
+.vistas {
+  display: flex;
+  align-items: center;
+  gap: var(--vao-itens-topo);
+}
+
+/* Itens em texto; o ativo fica branco com um traço embaixo (não depende só da cor). */
+.vista {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  color: var(--cor-texto-secundario);
+  text-decoration: none;
+  font-size: var(--texto-item-topo);
+  line-height: var(--linha-item-topo);
+  font-weight: var(--peso-medio);
+  letter-spacing: var(--apertado-item);
+  white-space: nowrap;
+  transition: color var(--duracao-aviso) ease-out;
+}
+
+.vista::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--alvo-toque) / 2 - var(--linha-item-topo) / 2 - var(--traco-item-topo));
+  height: var(--borda-media);
+  background: var(--cor-texto);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--duracao-destaque) var(--curva-desacelera);
+}
+
+.vista:hover {
+  color: var(--cor-texto);
+}
+
+.vista:hover::after {
+  transform: scaleX(0.35);
+}
+
+.vista[aria-current='page'] {
+  color: var(--cor-texto);
+}
+
+.vista[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.acoes {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+}
+
+/* "+ Mandar formato": pílula de contorno branco, como na referência; ao passar o mouse, enche de branco. */
+.mandar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--altura-controle);
+  padding: 0 var(--espaco-4) 0 var(--espaco-3);
+  border: var(--borda-media) solid var(--cor-contorno);
+  border-radius: var(--canto-pilula);
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: var(--texto-mandar-topo);
+  line-height: var(--linha-botao);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duracao-aviso) ease-out,
+    color var(--duracao-aviso) ease-out,
+    transform var(--duracao-toque) ease-out;
+}
+
+.mandar:hover {
+  background: var(--cor-contorno-passar);
+  color: var(--cor-sobre-contorno);
+}
+
+.mandar:active {
+  transform: scale(var(--encolher-toque));
+}

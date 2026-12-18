@@ -1,0 +1,26 @@
+[project]
+name = "formateca-backend"
+version = "0.1.0"
+description = "API da Formateca"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi[standard]",
+    "sqlmodel",
+    "alembic",
+    "pwdlib[argon2]",
+    "pyjwt",
+    "pydantic-settings",
+    "mcp>=2.3.0",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+# Neste computador o Controle Inteligente de Aplicativos bloqueia o Python baixado pelo uv
+# (não tem assinatura digital). O ambiente usa o Python oficial em %USERPROFILE%\.local\python313.
+python-downloads = "never"
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+pythonpath = ["."]

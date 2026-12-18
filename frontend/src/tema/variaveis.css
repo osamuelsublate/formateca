@@ -1,0 +1,297 @@
+/*
+ * Todas as cores, fontes e medidas da Formateca, num lugar só (spec/visual.md).
+ * Nenhum componente escreve cor ou medida solta: usa sempre estas variáveis.
+ *
+ * Pontos de troca de arrumação (media queries não aceitam variáveis, então ficam anotados aqui
+ * e são usados só nos CSS da casca e da lista):
+ *   720px  -> 2 colunas de cartões e margem lateral de 24px
+ *   1024px -> arrumação de computador (barra de cima, títulos de 34px, margem de 32px)
+ *   360px  -> abaixo disso a margem lateral do celular cai para 12px
+ *   400px  -> abaixo disso as opções de facilidade ficam com menos folga por dentro
+ */
+
+:root {
+  /* Fonte */
+  --fonte: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-codigo: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-seminegrito: 600;
+  --peso-negrito: 700;
+
+  /* Logo (identidade visual, revisão 13): altura; a largura vem da proporção do desenho.
+     Horizontal no topo do computador (30px = 149px de largura) e do celular (26px = 129px; mínimo do
+     guia: 96px); vertical nas telas de entrada. */
+  --logo-topo: 30px;
+  --logo-celular: 26px;
+  --logo-entrada: 88px;
+
+  /* Tamanhos de texto (tamanho / altura da linha) */
+  --texto-titulo-tela: 28px;
+  --linha-titulo-tela: 34px;
+  --texto-titulo-tela-computador: 34px;
+  --linha-titulo-tela-computador: 40px;
+  --texto-titulo-bloco: 20px;
+  --linha-titulo-bloco: 26px;
+  --texto-corpo: 16px;
+  --linha-corpo: 24px;
+  --texto-botao: 15px;
+  --linha-botao: 20px;
+  --texto-rotulo: 14px;
+  --linha-rotulo: 20px;
+  --texto-secundario: 13px;
+  --linha-secundario: 18px;
+  --texto-barra: 12px;
+  --linha-barra: 16px;
+  --texto-item-topo: 17px;
+  --linha-item-topo: 26px;
+  --texto-mandar-topo: 16px;
+
+  /* Espaço entre letras (títulos apertados, como na referência) */
+  --apertado-marca: -0.035em;
+  --apertado-titulo: -0.03em;
+  --apertado-bloco: -0.02em;
+  --apertado-item: -0.01em;
+  --espacado-iniciais: 0.02em;
+
+  /* Espaçamento (múltiplos de 4px) */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-12: 48px;
+  --margem-celular: 16px;
+  --margem-celular-estreito: 12px;
+  --margem-media: 24px;
+  --margem-computador: 32px;
+  --espaco-entre-cartoes: 24px;
+  --espaco-entre-campos: 24px;
+  --moldura-video: 5px;
+  --respiro-cabecalho: 10px;
+
+  /* Cantos */
+  --canto-pilula: 999px;
+  --canto-campo: 11px;
+  --canto-aviso: 14px;
+  --canto-menu: 14px;
+  --canto-video: 14px;
+  --canto-cartao: 19px;
+  --canto-janela: 22px;
+  --canto-folha: 24px;
+
+  /* Alturas e alvos de toque */
+  --altura-controle: 44px;
+  --alvo-toque: 44px;
+  --altura-topo: 56px;
+  --altura-barra-topo: 84px;
+  --vao-itens-topo: 48px;
+  --traco-item-topo: 7px;
+  --altura-barra-inferior: 64px;
+  --altura-item-menu: 48px;
+  --altura-item-sugestao: 44px;
+  --altura-linha-pessoa: 64px;
+  --altura-selo: 24px;
+  --tamanho-icone: 24px;
+  --pilula-mandar-largura: 56px;
+  --pilula-mandar-altura: 32px;
+  --alca-largura: 40px;
+  --alca-altura: 4px;
+  --traco-icone: 1.75;
+
+  /* Larguras */
+  --largura-menu-conta: 280px;
+  --coluna-minima: 340px;
+  --cartao-maximo: 540px;
+  --coluna-entrar: 400px;
+  /* Telas de entrada no computador, maiores (pedido da pessoa em 18/12/2026). */
+  --coluna-entrar-computador: 520px;
+  --logo-entrada-computador: 128px;
+  --altura-controle-entrada-computador: 56px;
+  --texto-titulo-entrada-computador: 44px;
+  --linha-titulo-entrada-computador: 52px;
+  --texto-corpo-entrada-computador: 18px;
+  --linha-corpo-entrada-computador: 26px;
+  --texto-rotulo-entrada-computador: 16px;
+  --linha-rotulo-entrada-computador: 22px;
+  --texto-botao-entrada-computador: 17px;
+  --linha-botao-entrada-computador: 24px;
+  --coluna-formulario: 520px;
+  --conteudo-maximo: 1200px;
+  --largura-botoes-erro: 280px;
+  --janela-confirmacao: 400px;
+  --janela-cadastro: 480px;
+
+  /* Foco e bordas */
+  --foco-largura: 2px;
+  --foco-folga: 2px;
+  --borda-fina: 1px;
+  --borda-media: 1.5px;
+  --borda-grossa: 2px;
+  --borda-aviso: 4px;
+  --halo-destaque: 6px;
+  --brilho-ponto: 12px;
+  --desfoque-vidro: 16px;
+  --folga-sublinhado: 4px;
+
+  /* Detalhes pequenos: indicador girando, medidor de facilidade, aviso flutuante */
+  --tamanho-girando: 16px;
+  --medidor-altura: 12px;
+  --medidor-barra: 4px;
+  --medidor-vao: 2px;
+  --vao-icone-texto: 6px;
+  --altura-aviso: 56px;
+
+  /* Movimento */
+  --duracao-toque: 100ms;
+  --duracao-janela: 220ms;
+  --duracao-aviso: 200ms;
+  --duracao-saida: 200ms;
+  --duracao-destaque: 300ms;
+  --curva-desacelera: cubic-bezier(0.2, 0, 0, 1);
+  --encolher-toque: 0.98;
+  --escurecer-toque: brightness(0.9);
+}
+
+
+/*
+ * Paleta escura da referência FOR-024 (spec/visual.md, revisão 6): o único tema da Formateca.
+ * Fundo quase preto com o brilho no meio, texto branco, verde-limão nas ações e no que está
+ * marcado, cartões de vidro. Contrastes conferidos par a par na tabela da revisão 6.
+ */
+:root {
+  color-scheme: dark;
+  --cor-fundo: #070707;
+  /* O "palco" da referência: um brilho oval no meio da tela, parado ao rolar. */
+  --fundo-palco:
+    radial-gradient(ellipse 62% 46% at 50% 44%, #1d1d1c 0%, #101010 46%, rgb(7 7 7 / 0) 78%), #070707;
+
+  --cor-superficie: rgb(255 255 255 / 0.08);
+  --cor-superficie-elevada: rgb(22 22 22 / 0.98);
+  --cor-fundo-selo: rgb(255 255 255 / 0.1);
+  --cor-fundo-video: #171717;
+  --cor-borda-decorativa: rgb(255 255 255 / 0.12);
+
+  /* Cartão de vidro: a moldura dos painéis da referência */
+  --vidro-cartao: linear-gradient(
+    160deg,
+    rgb(255 255 255 / 0.12),
+    rgb(255 255 255 / 0.04) 42%,
+    rgb(255 255 255 / 0.08)
+  );
+  --cor-borda-cartao: rgb(255 255 255 / 0.22);
+  --cor-borda-cartao-passar: rgb(255 255 255 / 0.45);
+  --cor-contorno-video: rgb(255 255 255 / 0.14);
+
+  --cor-borda-campo: #8a8a8a;
+  --cor-texto: #ffffff;
+  --cor-texto-secundario: #c9c9c9;
+  --cor-texto-fraco: #8f8f8f;
+
+  /* Principal: o verde-limão da referência, com texto escuro em cima */
+  --cor-principal: #c4ee52;
+  --cor-principal-passar: #d3f47a;
+  --cor-sobre-principal: #10140a;
+  --cor-destaque: #c4ee52;
+  --cor-sobre-destaque: #10140a;
+  --cor-brilho-destaque: rgb(196 238 82 / 0.55);
+
+  /* Contorno branco: botão secundário e "+ Mandar formato" da barra de cima */
+  --cor-contorno: rgb(255 255 255 / 0.9);
+  --cor-contorno-passar: #ffffff;
+  --cor-sobre-contorno: #0a0a0a;
+
+  --cor-foco: var(--cor-principal);
+  --cor-link: var(--cor-texto);
+  --cor-link-passar: var(--cor-principal);
+  --cor-alerta: #fbbf24;
+  --cor-erro: #ff7a7a;
+  --cor-sobre-erro: #070707;
+  --cor-veu: rgb(0 0 0 / 0.6);
+
+  /* Aviso flutuante: vidro escuro com o verde-limão */
+  --cor-aviso-fundo: var(--cor-superficie-elevada);
+  --cor-aviso-texto: var(--cor-texto);
+  --cor-aviso-secundario: var(--cor-texto-secundario);
+  --cor-aviso-erro: var(--cor-erro);
+  --cor-aviso-sucesso: var(--cor-destaque);
+
+  /* Vidro das barras (topo do celular, barra de cima, barra inferior) */
+  --cor-vidro-fundo: rgb(7 7 7 / 0.72);
+  --cor-vidro-superficie: rgb(16 16 16 / 0.82);
+
+  /* Sombras */
+  --sombra-cartao: 0 18px 50px rgb(0 0 0 / 0.55);
+  --sombra-camada: 0 0 0 1px rgb(255 255 255 / 0.14), 0 30px 80px rgb(0 0 0 / 0.6);
+}
+
+/*
+ * O anel de vídeos (spec/visual.md, revisão 7), em pixels do palco da referência (1536 × 864),
+ * que o anel escala para caber na tela. As medidas de movimento estão em
+ * componentes/AnelFormatos/geometria.ts (as mesmas, para o JavaScript).
+ */
+:root {
+  --anel-painel-largura: 212px;
+  --anel-painel-altura: 377px;
+  --anel-moldura: 5px;
+  --anel-raio: 904px;
+  --anel-perspectiva: 2055px;
+  --anel-canto: 19px;
+  --anel-canto-miolo: 14px;
+  --anel-quadro-largura: 294px;
+  --anel-quadro-altura: 576px;
+  --anel-marcador-largura: 13px;
+  --anel-marcador-altura: 17px;
+  --anel-perfil-sobra: 30px;
+  --anel-perfil-distancia: 13px;
+  /* Buraco da tampa do painel da frente, em volta do play do Instagram (no meio do vídeo). */
+  --anel-play-esquerda: 30%;
+  --anel-play-direita: 70%;
+  --anel-play-topo: 38%;
+  --anel-play-baixo: 62%;
+  --anel-reflexo-distancia: 7px;
+  --anel-largura-ficha: 760px;
+  --altura-minima-anel: 420px;
+  /* Altura da ficha embaixo do anel: o aviso flutuante sobe acima dela. */
+  --altura-ficha-anel: 104px;
+
+  --texto-nome-anel: 24px;
+  --linha-nome-anel: 30px;
+  --texto-nome-anel-computador: 35px;
+  --linha-nome-anel-computador: 42px;
+  --texto-perfil-anel: 15px;
+  --linha-perfil-anel: 20px;
+  --texto-contador-anel: 16px;
+  --linha-contador-anel: 24px;
+  --texto-vidro-anel: 17px;
+  --linha-vidro-anel: 24px;
+
+  /* A moldura de vidro dos painéis e o brilho que corre com o giro, como na referência */
+  --vidro-painel: linear-gradient(
+    160deg,
+    rgb(255 255 255 / 0.22),
+    rgb(255 255 255 / 0.05) 42%,
+    rgb(255 255 255 / 0.13)
+  );
+  --brilho-vidro: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 0.16) 47%, transparent 58%);
+  --cor-borda-painel: rgb(255 255 255 / 0.34);
+  --cor-borda-painel-passar: rgb(255 255 255 / 0.6);
+  --sombra-painel: 0 18px 50px rgb(0 0 0 / 0.55);
+  --reflexo-painel: linear-gradient(to bottom, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 45%);
+  /* Reflexo de verdade (com a capa): a máscara deixa forte perto do painel e some para baixo. */
+  --reflexo-forca: 0.24;
+  --reflexo-corte: 40%;
+  --reflexo-desfoque: 0.8px;  --cor-perfil-anel: #d6d6d6;
+  --cor-contador-anel: #c4c4c4;
+  --cor-vidro-seta: rgb(255 255 255 / 0.06);
+
+  /* Fila de filtro por facilidade (revisão 8), no estilo da fila de categorias da referência */
+  --texto-filtro-anel: 17px;
+  --linha-filtro-anel: 26px;
+  --vao-filtros-anel: 24px;
+  --vao-filtros-anel-computador: 56px;
+  --ponto-filtro: 8px;
+  --duracao-ponto: 500ms;
+  --curva-ponto: cubic-bezier(0.2, 0.9, 0.2, 1);
+}

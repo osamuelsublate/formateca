@@ -1,0 +1,507 @@
+/*
+ * O anel de vídeos da referência FOR-024 v1.1 (spec/visual.md, revisão 7).
+ * O palco ocupa a largura toda da tela e a altura que sobra entre as barras.
+ * Pontos de troca: 600px (ficha em duas linhas abaixo disso) e 1024px (computador).
+ */
+.palco {
+  --altura-fora-do-anel: calc(
+    var(--altura-topo) + var(--espaco-2) + var(--espaco-4) + var(--altura-barra-inferior) +
+      env(safe-area-inset-bottom) + var(--espaco-8)
+  );
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: calc(100dvh - var(--altura-fora-do-anel));
+  min-height: var(--altura-minima-anel);
+}
+
+@media (min-width: 1024px) {
+  .palco {
+    --altura-fora-do-anel: calc(var(--altura-barra-topo) + var(--espaco-12));
+  }
+}
+
+/* Embaixo do painel da frente (revisão 8): o nome grande, e embaixo dele a facilidade e quem mandou. */
+.info {
+  flex: none;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  /* Respiro entre o nome, a linha da facilidade e os botões embaixo. */
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--margem-atual) var(--espaco-3);
+  text-align: center;
+}
+
+/* Nome e botões ficam por cima dos reflexos, que passam por baixo deles (como na referência). */
+.info,
+.ficha {
+  position: relative;
+  z-index: 1;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+}
+
+.quem {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-secundario);
+  line-height: var(--linha-secundario);
+}
+
+.linhaNome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  max-width: 100%;
+}
+
+.nome {
+  min-width: 0;
+  font-size: var(--texto-nome-anel);
+  line-height: var(--linha-nome-anel);
+  font-weight: var(--peso-negrito);
+  letter-spacing: var(--apertado-titulo);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.linhaNome > :last-child {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .nome {
+    font-size: var(--texto-nome-anel-computador);
+    line-height: var(--linha-nome-anel-computador);
+  }
+}
+
+/* A cena: o anel 3D, girado por arrasto (o arrasto vertical continua rolando a página no toque). */
+.cena {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  /* Corta só dos lados: embaixo, os reflexos passam por baixo do nome e dos botões e vão sumindo
+     no próprio degradê, sem corte reto. */
+  overflow-x: clip;
+  overflow-y: visible;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cena:active {
+  cursor: grabbing;
+}
+
+/* O ponto do centro do anel; escalado para caber (o JavaScript põe a escala e a altura). */
+.estagio {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.vista {
+  position: absolute;
+  width: 0;
+  height: 0;
+  perspective: var(--anel-perspectiva);
+}
+
+.anel {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--anel-raio)));
+}
+
+.painel {
+  position: absolute;
+  left: calc(var(--anel-painel-largura) / -2);
+  top: calc(var(--anel-painel-altura) / -2);
+  width: var(--anel-painel-largura);
+  height: var(--anel-painel-altura);
+  will-change: transform, opacity;
+}
+
+/* A moldura de vidro. */
+.quadro {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--anel-canto);
+  background: var(--vidro-painel);
+  box-shadow:
+    inset 0 0 0 var(--borda-fina) var(--cor-borda-painel),
+    var(--sombra-painel);
+  overflow: hidden;
+  transition: box-shadow var(--duracao-destaque) ease-out;
+}
+
+/* O brilho do vidro, que corre com o giro. */
+.quadro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--brilho-vidro);
+  transform: translateX(calc(var(--o, 0) * -38%));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .painel:hover .quadro {
+    box-shadow:
+      inset 0 0 0 var(--borda-fina) var(--cor-borda-painel-passar),
+      var(--sombra-painel);
+  }
+}
+
+/* Depois de mandar ou editar: contorno e brilho verde-limão por 3 s. */
+.destacado .quadro {
+  box-shadow:
+    inset 0 0 0 var(--borda-grossa) var(--cor-principal),
+    0 0 var(--espaco-12) var(--cor-brilho-destaque),
+    var(--sombra-painel);
+}
+
+.miolo {
+  position: absolute;
+  inset: var(--anel-moldura);
+  border-radius: var(--anel-canto-miolo);
+  overflow: hidden;
+  background: var(--cor-fundo-video);
+  isolation: isolate;
+}
+
+/* Sem o player (longe da frente, ou carregando): o nome do formato no vidro escuro. */
+.nomeNoVidro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-4);
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-vidro-anel);
+  line-height: var(--linha-vidro-anel);
+  font-weight: var(--peso-seminegrito);
+  letter-spacing: var(--apertado-bloco);
+  overflow-wrap: anywhere;
+}
+
+/* O player do Instagram, recortado: o JavaScript põe o deslocamento e a escala. */
+.video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: var(--anel-quadro-largura);
+  height: var(--anel-quadro-altura);
+  border: 0;
+  transform-origin: 0 0;
+  background: var(--cor-fundo-video);
+  opacity: 0;
+  transition: opacity var(--duracao-janela) ease-out;
+}
+
+.videoPronto {
+  opacity: 1;
+}
+
+/* Só o painel da frente recebe o toque no player; nos outros, a tampa recebe (para girar). */
+.painel:not(.frente) .video {
+  pointer-events: none;
+}
+
+.tampa {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: pointer;
+}
+
+/* Painel da frente: o player do Instagram engole o arrasto, então uma tampa cobre o vídeo para o
+   arrasto girar a roda, com um buraco no meio, onde fica o play do Instagram (um toque continua
+   tocando). Tocando o vídeo (o player está com o foco), a tampa sai, para dar para pausar. */
+.tampaFrente {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: grab;
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    var(--anel-play-esquerda) var(--anel-play-topo),
+    var(--anel-play-esquerda) var(--anel-play-baixo),
+    var(--anel-play-direita) var(--anel-play-baixo),
+    var(--anel-play-direita) var(--anel-play-topo),
+    var(--anel-play-esquerda) var(--anel-play-topo)
+  );
+}
+
+.painel:focus-within .tampaFrente {
+  display: none;
+}
+
+.girando {
+  position: absolute;
+  left: 50%;
+  bottom: var(--espaco-6);
+  z-index: 2;
+  width: var(--tamanho-icone);
+  height: var(--tamanho-icone);
+  margin-left: calc(var(--tamanho-icone) / -2);
+  border-radius: 50%;
+  border: var(--borda-grossa) solid var(--cor-texto-secundario);
+  border-right-color: transparent;
+  animation: girar 0.8s linear infinite;
+}
+
+.erroVideo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4);
+  text-align: center;
+  background: var(--cor-fundo-video);
+  font-size: var(--texto-secundario);
+  line-height: var(--linha-secundario);
+}
+
+.iconeErro {
+  color: var(--cor-alerta);
+}
+
+.tentar {
+  min-height: var(--altura-controle);
+  padding: 0 var(--espaco-4);
+  border: var(--borda-media) solid var(--cor-contorno);
+  border-radius: var(--canto-pilula);
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+  font-weight: var(--peso-seminegrito);
+  cursor: pointer;
+}
+
+/* Na coleção: o marcador verde-limão no canto, como na referência. */
+.marcador {
+  position: absolute;
+  right: var(--espaco-4);
+  top: var(--espaco-4);
+  z-index: 5;
+  width: var(--anel-marcador-largura);
+  height: var(--anel-marcador-altura);
+  background: var(--cor-principal);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--espaco-2)));
+  transition:
+    opacity var(--duracao-aviso) ease-out,
+    transform var(--duracao-destaque) var(--curva-desacelera);
+}
+
+.guardado .marcador {
+  opacity: 1;
+  transform: none;
+}
+
+/* O reflexo no chão. */
+.reflexo {
+  position: absolute;
+  left: var(--anel-moldura);
+  right: var(--anel-moldura);
+  top: calc(100% + var(--anel-reflexo-distancia));
+  height: calc(100% - 2 * var(--anel-moldura));
+  border-radius: var(--anel-canto-miolo);
+  background: var(--reflexo-painel);
+  opacity: calc(0.4 * var(--r, 1));
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* Reflexo com a capa (como a referência): uma cópia do player, de cabeça para baixo, apagada e
+   sumindo até 40% da altura. Enquanto a cópia não carrega, fica o reflexo de vidro acima. */
+.espelho {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  transform: scaleY(-1);
+  filter: blur(var(--reflexo-desfoque));
+  /* Degradê suave: forte junto do painel, metade da força no meio do caminho, nada no fim. */
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgb(0 0 0 / var(--reflexo-forca)),
+    rgb(0 0 0 / calc(var(--reflexo-forca) / 2)) calc(var(--reflexo-corte) / 2),
+    transparent var(--reflexo-corte)
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgb(0 0 0 / var(--reflexo-forca)),
+    rgb(0 0 0 / calc(var(--reflexo-forca) / 2)) calc(var(--reflexo-corte) / 2),
+    transparent var(--reflexo-corte)
+  );
+  pointer-events: none;
+}
+
+.espelho .video {
+  pointer-events: none;
+}
+
+.reflexo:has(.videoPronto) {
+  background: none;
+  opacity: var(--r, 1);
+  filter: none;
+}
+
+/* O nome embaixo dos painéis do lado (aparece ao se afastar da frente). */
+.perfil {
+  position: absolute;
+  left: calc(-1 * var(--anel-perfil-sobra));
+  right: calc(-1 * var(--anel-perfil-sobra));
+  top: calc(100% + var(--anel-perfil-distancia));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-align: center;
+  color: var(--cor-perfil-anel);
+  font-size: var(--texto-perfil-anel);
+  line-height: var(--linha-perfil-anel);
+  opacity: var(--perfil, 0);
+  pointer-events: none;
+}
+
+/* Embaixo do painel da frente: a contagem, o Guardar e o link, como na versão 1.1 da referência. */
+.ficha {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto;
+  align-items: center;
+  column-gap: var(--espaco-4);
+  width: 100%;
+  max-width: var(--anel-largura-ficha);
+  margin: 0 auto;
+  padding: var(--espaco-2) var(--margem-atual);
+}
+
+.contador {
+  justify-self: end;
+  color: var(--cor-contador-anel);
+  font-size: var(--texto-contador-anel);
+  line-height: var(--linha-contador-anel);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.insta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vao-icone-texto);
+  min-height: var(--alvo-toque);
+  color: var(--cor-link);
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+  text-decoration: underline;
+  text-underline-offset: var(--folga-sublinhado);
+  white-space: nowrap;
+}
+
+.insta:hover {
+  color: var(--cor-link-passar);
+}
+
+.seta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border: var(--borda-fina) solid var(--cor-borda-cartao);
+  border-radius: 50%;
+  background: var(--cor-vidro-seta);
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition:
+    border-color var(--duracao-toque) ease-out,
+    transform var(--duracao-toque) ease-out;
+}
+
+.seta:hover {
+  border-color: var(--cor-borda-cartao-passar);
+}
+
+.seta:active {
+  transform: scale(var(--encolher-toque));
+}
+
+/* No computador, o Guardar e o link entram direto nas colunas da ficha. */
+.acoes {
+  display: contents;
+}
+
+.acoes > :first-child {
+  justify-self: center;
+}
+
+/* Celular estreito: setas e contagem numa linha; Guardar e o link embaixo, centrados. */
+@media (max-width: 599px) {
+  .ficha {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'anterior contador proximo'
+      'acoes acoes acoes';
+    row-gap: var(--espaco-1);
+  }
+  .contador {
+    grid-area: contador;
+    justify-self: center;
+  }
+  .acoes {
+    grid-area: acoes;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-4);
+  }
+  .ficha > :first-child {
+    grid-area: anterior;
+  }
+  .ficha > :last-child {
+    grid-area: proximo;
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

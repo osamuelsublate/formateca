@@ -1,0 +1,19 @@
+/* O logo nunca estica: altura fixa, largura pela proporção do desenho. */
+.logo {
+  display: block;
+  width: auto;
+  max-width: none;
+  user-select: none;
+}
+
+.topo {
+  height: var(--logo-topo);
+}
+
+.celular {
+  height: var(--logo-celular);
+}
+
+.entrada {
+  height: var(--logo-entrada);
+}

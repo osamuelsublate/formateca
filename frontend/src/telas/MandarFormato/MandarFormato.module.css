@@ -1,0 +1,30 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-entre-campos);
+}
+
+.rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+}
+
+.esqueletoCampo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+/* "Ver na biblioteca" dentro da mensagem de link repetido. */
+.verNaBiblioteca {
+  color: var(--cor-link);
+  font-weight: var(--peso-seminegrito);
+  text-decoration: underline;
+  text-underline-offset: var(--folga-sublinhado);
+}
+
+.verNaBiblioteca:hover {
+  color: var(--cor-link-passar);
+}

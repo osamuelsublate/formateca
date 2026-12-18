@@ -1,0 +1,39 @@
+/*
+ * --margem-atual: margem lateral da área de conteúdo em cada largura (spec/visual.md, Espaçamento).
+ * Pontos de troca: 360px, 720px e 1024px (anotados em tema/variaveis.css).
+ */
+.casca {
+  --margem-atual: var(--margem-celular);
+  min-height: 100dvh;
+  /* O anel ocupa a largura toda da tela (100vw); a barra de rolagem não pode criar rolagem de lado. */
+  overflow-x: clip;
+}
+
+.conteudo {
+  max-width: var(--conteudo-maximo);
+  margin: 0 auto;
+  padding: 0 var(--margem-atual) var(--espaco-12);
+}
+
+/* Espaço para a barra inferior não cobrir o fim da lista. */
+.comBarraInferior {
+  padding-bottom: calc(var(--altura-barra-inferior) + env(safe-area-inset-bottom) + var(--espaco-8));
+}
+
+@media (max-width: 359px) {
+  .casca {
+    --margem-atual: var(--margem-celular-estreito);
+  }
+}
+
+@media (min-width: 720px) {
+  .casca {
+    --margem-atual: var(--margem-media);
+  }
+}
+
+@media (min-width: 1024px) {
+  .casca {
+    --margem-atual: var(--margem-computador);
+  }
+}

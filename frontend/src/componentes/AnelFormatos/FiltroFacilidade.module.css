@@ -1,0 +1,73 @@
+/* A fila de filtros da referência: texto cinza, o ativo em branco e seminegrito, com o ponto embaixo. */
+.fila {
+  position: relative;
+  flex: none;
+  display: flex;
+  /* "safe": se não couber, a fila rola de lado sem cortar o primeiro filtro. */
+  justify-content: safe center;
+  gap: var(--vao-filtros-anel);
+  padding: var(--espaco-2) var(--margem-atual) var(--espaco-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-fraco);
+  font-size: var(--texto-filtro-anel);
+  line-height: var(--linha-filtro-anel);
+  font-weight: var(--peso-normal);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--duracao-destaque) ease-out;
+}
+
+.opcao:hover:not(:disabled) {
+  color: var(--cor-texto-secundario);
+}
+
+.opcao[aria-pressed='true'] {
+  color: var(--cor-texto);
+  font-weight: var(--peso-seminegrito);
+}
+
+.opcao:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.numero {
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* O ponto verde-limão, que desliza até o filtro ativo (enfeite: o ativo já está em branco e negrito). */
+.ponto {
+  position: absolute;
+  left: calc(var(--ponto-filtro) / -2);
+  bottom: var(--espaco-1);
+  width: var(--ponto-filtro);
+  height: var(--ponto-filtro);
+  border-radius: 50%;
+  background: var(--cor-destaque);
+  box-shadow: 0 0 var(--brilho-ponto) var(--cor-brilho-destaque);
+  transition: transform var(--duracao-ponto) var(--curva-ponto);
+}
+
+@media (min-width: 1024px) {
+  .fila {
+    gap: var(--vao-filtros-anel-computador);
+  }
+}
+
+@media (max-width: 399px) {
+  .fila {
+    gap: var(--espaco-4);
+  }
+}

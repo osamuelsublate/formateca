@@ -1,0 +1,52 @@
+.coluna {
+  max-width: var(--coluna-formulario);
+}
+
+.acao {
+  margin-bottom: var(--espaco-4);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.linhaEsqueleto {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--altura-linha-pessoa);
+}
+
+.textosEsqueleto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.so {
+  margin-top: var(--espaco-4);
+  color: var(--cor-texto-secundario);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-entre-campos);
+}
+
+.explicacao {
+  color: var(--cor-texto-secundario);
+}
+
+.botoesFolha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+}

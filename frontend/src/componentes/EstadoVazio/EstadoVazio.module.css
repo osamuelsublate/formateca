@@ -1,0 +1,33 @@
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--espaco-3);
+  max-width: var(--coluna-entrar);
+  margin: var(--espaco-12) auto 0;
+}
+
+.icone {
+  display: inline-flex;
+  color: var(--cor-texto-secundario);
+}
+
+.titulo {
+  font-size: var(--texto-titulo-bloco);
+  line-height: var(--linha-titulo-bloco);
+  font-weight: var(--peso-negrito);
+  letter-spacing: var(--apertado-bloco);
+}
+
+.texto {
+  color: var(--cor-texto-secundario);
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
+}

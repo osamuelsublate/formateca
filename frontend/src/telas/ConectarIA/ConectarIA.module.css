@@ -1,0 +1,51 @@
+.coluna {
+  max-width: var(--coluna-formulario);
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.icone {
+  display: inline-flex;
+  color: var(--cor-texto-secundario);
+}
+
+.secundario {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+}
+
+.rotulo {
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+  font-weight: var(--peso-seminegrito);
+  margin-bottom: calc(-1 * var(--espaco-2));
+}
+
+.texto {
+  width: 100%;
+  padding: var(--espaco-3);
+  border: var(--borda-fina) solid var(--cor-borda-campo);
+  border-radius: var(--canto-campo);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-family: var(--fonte-codigo);
+  font-size: var(--texto-secundario);
+  line-height: var(--linha-secundario);
+  resize: vertical;
+}
+
+.texto:focus-visible {
+  outline: var(--foco-largura) solid var(--cor-foco);
+  outline-offset: var(--foco-folga);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}

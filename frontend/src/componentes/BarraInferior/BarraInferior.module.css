@@ -1,0 +1,67 @@
+.barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  /* 3 colunas iguais: Biblioteca, "Mandar" no centro e Coleção. */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: calc(var(--altura-barra-inferior) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  /* Vidro escuro com desfoque (spec/visual.md, revisão 6). */
+  background: var(--cor-vidro-superficie);
+  -webkit-backdrop-filter: blur(var(--desfoque-vidro));
+  backdrop-filter: blur(var(--desfoque-vidro));
+  border-top: var(--borda-fina) solid var(--cor-borda-decorativa);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-height: var(--altura-barra-inferior);
+  color: var(--cor-texto-fraco);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item[aria-current='page'] {
+  color: var(--cor-texto);
+}
+
+.rotulo {
+  font-size: var(--texto-barra);
+  line-height: var(--linha-barra);
+  font-weight: var(--peso-medio);
+}
+
+.item[aria-current='page'] .rotulo {
+  font-weight: var(--peso-negrito);
+}
+
+/* "Mandar": pílula verde-limão com o "+" escuro. */
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pilula-mandar-largura);
+  height: var(--pilula-mandar-altura);
+  border-radius: var(--canto-pilula);
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+  transition:
+    transform var(--duracao-toque) ease-out,
+    filter var(--duracao-toque) ease-out;
+}
+
+.item:active .pilula {
+  transform: scale(var(--encolher-toque));
+  filter: var(--escurecer-toque);
+}
+
+.item:focus-visible {
+  outline-offset: calc(-1 * var(--espaco-1));
+}

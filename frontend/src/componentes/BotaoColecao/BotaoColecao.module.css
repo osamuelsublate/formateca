@@ -1,0 +1,52 @@
+/*
+ * Desenho de 36px de altura, com área de toque de 44px (o ::after estende o alvo).
+ * Como na referência (spec/visual.md, revisão 6): "Guardar" é a pílula verde-limão com texto
+ * escuro; "Na coleção" fica transparente, com contorno e texto verde-limão.
+ */
+.botao {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vao-icone-texto);
+  height: calc(var(--altura-controle) - var(--espaco-2));
+  padding: 0 var(--espaco-3);
+  border: var(--borda-media) solid var(--cor-principal);
+  border-radius: var(--canto-pilula);
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+  font-weight: var(--peso-seminegrito);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--duracao-toque) ease-out,
+    filter var(--duracao-toque) ease-out,
+    background-color var(--duracao-toque) ease-out,
+    border-color var(--duracao-toque) ease-out,
+    color var(--duracao-toque) ease-out;
+}
+
+.botao::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--espaco-1)) 0;
+}
+
+.botao:active {
+  transform: scale(var(--encolher-toque));
+  filter: var(--escurecer-toque);
+}
+
+.naColecao {
+  background: transparent;
+  color: var(--cor-principal);
+}
+
+@media (hover: hover) {
+  .botao:not(.naColecao):hover {
+    background: var(--cor-principal-passar);
+    border-color: var(--cor-principal-passar);
+  }
+}

@@ -1,0 +1,124 @@
+/*
+ * No celular, logo acima da barra inferior; no computador, embaixo, no centro da área de conteúdo.
+ * A casca marca <html data-casca="barra-inferior | topo">.
+ */
+.area {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--espaco-4) + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0 var(--margem-celular);
+  list-style: none;
+  outline: none;
+  pointer-events: none;
+}
+
+/* Acima da barra inferior (celular) e acima da ficha do anel ("01 de 73", Guardar), para não cobri-la. */
+:global(html[data-casca='barra-inferior']) .area {
+  bottom: calc(var(--altura-barra-inferior) + env(safe-area-inset-bottom) + var(--altura-ficha-anel));
+}
+
+:global(html[data-casca='topo']) .area {
+  bottom: calc(var(--espaco-12) + var(--altura-ficha-anel));
+}
+
+.aviso {
+  pointer-events: auto;
+  width: 100%;
+  max-width: var(--cartao-maximo);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--altura-aviso);
+  padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-4);
+  border-radius: var(--canto-aviso);
+  /* Vidro escuro, com o verde-limão no ícone e no "Desfazer". */
+  background: var(--cor-aviso-fundo);
+  -webkit-backdrop-filter: blur(var(--desfoque-vidro));
+  backdrop-filter: blur(var(--desfoque-vidro));
+  color: var(--cor-aviso-texto);
+  box-shadow: var(--sombra-camada);
+}
+
+.aviso[data-state='open'] {
+  animation: subir var(--duracao-aviso) var(--curva-desacelera);
+}
+
+.aviso[data-state='closed'] {
+  animation: sumir var(--duracao-aviso) ease-in forwards;
+}
+
+.aviso[data-swipe='move'] {
+  transform: translateY(var(--radix-toast-swipe-move-y));
+}
+
+.aviso[data-swipe='end'] {
+  animation: sumir var(--duracao-aviso) ease-out forwards;
+}
+
+.iconeSucesso {
+  flex: none;
+  color: var(--cor-aviso-sucesso);
+}
+
+.iconeErro {
+  flex: none;
+  color: var(--cor-aviso-erro);
+}
+
+.texto {
+  flex: 1;
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+}
+
+.acao,
+.fechar {
+  flex: none;
+  min-height: var(--alvo-toque);
+  min-width: var(--alvo-toque);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--canto-pilula);
+  background: transparent;
+  color: var(--cor-aviso-texto);
+  cursor: pointer;
+}
+
+.acao {
+  padding: 0 var(--espaco-3);
+  font-size: var(--texto-botao);
+  line-height: var(--linha-botao);
+  font-weight: var(--peso-seminegrito);
+  color: var(--cor-destaque);
+}
+
+.fechar {
+  color: var(--cor-aviso-secundario);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(var(--espaco-4));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sumir {
+  to {
+    opacity: 0;
+    transform: translateY(var(--espaco-4));
+  }
+}

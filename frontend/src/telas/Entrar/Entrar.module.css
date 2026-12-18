@@ -1,0 +1,99 @@
+.tela {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-12) var(--margem-celular);
+}
+
+.coluna {
+  width: 100%;
+  max-width: var(--coluna-entrar);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-8);
+}
+
+/* O logo vertical, centrado (identidade visual, revisão 13). */
+.marca {
+  display: flex;
+  justify-content: center;
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  text-align: center;
+}
+
+.titulo {
+  font-size: var(--texto-titulo-tela);
+  line-height: var(--linha-titulo-tela);
+  font-weight: var(--peso-negrito);
+  letter-spacing: var(--apertado-titulo);
+}
+
+.texto {
+  color: var(--cor-texto-secundario);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-entre-campos);
+}
+
+.rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-2);
+}
+
+.erroGeral {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+  color: var(--cor-erro);
+  font-size: var(--texto-rotulo);
+  line-height: var(--linha-rotulo);
+}
+
+.iconeErro {
+  flex: none;
+}
+
+@media (max-width: 359px) {
+  .tela {
+    padding-inline: var(--margem-celular-estreito);
+  }
+}
+
+/* Computador (pedido da pessoa em 18/12/2026): tudo maior. As variáveis trocadas aqui valem só dentro
+   desta tela, então logo, campos e botão crescem juntos (Entrar e Criar conta pelo convite). */
+@media (min-width: 1024px) {
+  .tela {
+    --logo-entrada: var(--logo-entrada-computador);
+    --altura-controle: var(--altura-controle-entrada-computador);
+    --texto-corpo: var(--texto-corpo-entrada-computador);
+    --linha-corpo: var(--linha-corpo-entrada-computador);
+    --texto-rotulo: var(--texto-rotulo-entrada-computador);
+    --linha-rotulo: var(--linha-rotulo-entrada-computador);
+    --texto-botao: var(--texto-botao-entrada-computador);
+    --linha-botao: var(--linha-botao-entrada-computador);
+    --texto-secundario: var(--texto-rotulo-entrada-computador);
+    --linha-secundario: var(--linha-rotulo-entrada-computador);
+  }
+  .coluna {
+    max-width: var(--coluna-entrar-computador);
+  }
+  .titulo {
+    font-size: var(--texto-titulo-entrada-computador);
+    line-height: var(--linha-titulo-entrada-computador);
+  }
+  .texto {
+    font-size: var(--texto-corpo-entrada-computador);
+    line-height: var(--linha-corpo-entrada-computador);
+  }
+}
